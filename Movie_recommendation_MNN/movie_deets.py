@@ -1,3 +1,5 @@
+import os
+
 import psycopg2
 from tmdbv3api import TMDb
 from tmdbv3api import Movie
@@ -7,7 +9,7 @@ conn = psycopg2.connect(
     host="localhost",
     database="MovieDB",
     user="postgres",
-    password="3008"
+    password=os.environ["DB_PASSWORD"]
 )
 
 # Set up a cursor to execute SQL commands
@@ -15,7 +17,7 @@ cur = conn.cursor()
 
 # Set up the TMDb API client and get details of 100 popular movies
 tmdb = TMDb()
-tmdb.api_key = '62c8e7996d992ffb3a2ddb7a1febbf65'
+tmdb.api_key = os.environ['TMDB_API_KEY']
 
 movie = Movie()
 popular_movies = movie.popular()[:100]

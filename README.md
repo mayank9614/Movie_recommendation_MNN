@@ -29,6 +29,15 @@ PostgreSQL: We used PostgreSQL as our database management system.
 
 HTML/CSS/JavaScript: Our website's frontend was built using HTML, CSS, and JavaScript.
 
+Configuration
+Set these environment variables before running the project. Never commit their values.
+
+TMDB_API_KEY: your TMDB API key, used by movie_deets.py.
+
+DB_PASSWORD: password of the local PostgreSQL "postgres" user, used by movie_deets.py and Django.
+
+DJANGO_SECRET_KEY: any long random string, used by Django.
+
 Future Development
 In the future, we plan to add the following features to our website:
 
